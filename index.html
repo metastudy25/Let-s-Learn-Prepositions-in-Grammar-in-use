@@ -71,6 +71,12 @@
   .study-card .prep-ko{text-align:center;color:var(--gold);font-size:16px;margin-top:2px}
   .study-card .ask{text-align:center;color:var(--slate);font-size:14px;margin:14px 0 20px}
   .study-card .ask b{color:var(--ink)}
+  /* 개념 익히기 예문 힌트 */
+  .ex-hint{background:rgba(199,154,58,.1);border:1.5px dashed var(--gold);border-radius:12px;padding:13px 16px;margin:18px 0 4px;text-align:center}
+  .ex-tag{font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .ex-sentence{font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.6;margin-top:6px;color:var(--ink)}
+  .ex-sentence .hblank{color:var(--coral);font-weight:700;letter-spacing:1px}
+  .ex-kr{font-family:'Gowun Dodum';font-size:13px;color:var(--slate);margin-top:4px}
   .copts{display:grid;gap:11px}
   .copt{font-family:'Gowun Dodum',sans-serif;font-size:16px;text-align:left;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:14px 16px;border-radius:11px;cursor:pointer;transition:all .15s ease;line-height:1.45}
   .copt:hover:not(:disabled){background:var(--gold-soft);transform:translateX(3px)}
@@ -443,11 +449,17 @@ const GAME={
     document.getElementById('cPos').textContent=st.i+1;
     document.getElementById('cScore').textContent=st.score;
     const stage=document.getElementById('cStage');
+    const hintEx=q.en[0]+'<span class="hblank">____</span>'+q.en[1];
     stage.innerHTML=`
       <div class="study-card">
         <div class="bigprep">${q.prep}</div>
         <div class="prep-ko">${q.ko}</div>
-        <div class="ask">이 전치사의 <b>개념(의미)</b>은 무엇일까요?</div>
+        <div class="ex-hint">
+          <span class="ex-tag">💡 이 문장에서</span>
+          <div class="ex-sentence">${hintEx}</div>
+          <div class="ex-kr">${q.kr}</div>
+        </div>
+        <div class="ask">밑줄에 쓰인 <b>${q.prep}</b> 의 <b>개념(의미)</b>은?</div>
         <div class="copts" id="cOpts"></div>
         <div class="reveal" id="cRev"></div>
         <div class="study-foot">
