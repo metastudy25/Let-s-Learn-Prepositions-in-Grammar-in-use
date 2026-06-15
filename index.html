@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이든 전치사 마스터 · Grammar in Use Basic 101-113</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Gowun+Dodum&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a2238; --paper:#f4f0e6; --paper-line:#dcd5c2;
+    --gold:#c79a3a; --gold-soft:#e7cd8d;
+    --coral:#d8654f; --teal:#2f7d72; --plum:#6c4f8c;
+    --slate:#5b6478; --card:#fbf8ef; --shadow:rgba(26,34,56,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Gowun Dodum','Space Grotesk',sans-serif;color:var(--ink);
+    background:var(--paper);
+    background-image:linear-gradient(var(--paper-line) 1px,transparent 1px),linear-gradient(90deg,var(--paper-line) 1px,transparent 1px);
+    background-size:28px 28px;line-height:1.75;min-height:100vh;overflow-x:hidden;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:24px 18px 90px}
+
+  /* Header */
+  header.masthead{text-align:center;padding:30px 16px 22px}
+  .eyebrow{font-family:'Space Grotesk',sans-serif;letter-spacing:.42em;font-size:11px;font-weight:500;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+  h1.title{font-family:'Fraunces',serif;font-weight:900;line-height:1;font-size:clamp(36px,9vw,72px);letter-spacing:-.02em}
+  h1.title em{font-style:italic;color:var(--gold)}
+  .sub{margin-top:14px;color:var(--slate);font-size:15px;max-width:560px;margin-inline:auto}
+  .rule{width:64px;height:3px;background:var(--gold);margin:20px auto 0;border-radius:2px}
+
+  /* Mode tabs */
+  nav.tabs{position:sticky;top:0;z-index:30;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:12px 8px;margin:8px -8px 26px;background:linear-gradient(var(--paper) 72%,transparent)}
+  .tab{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer;transition:all .18s ease;white-space:nowrap}
+  .tab:hover{transform:translateY(-2px)}
+  .tab.active{background:var(--ink);color:var(--paper)}
+  .tab .em{font-size:15px;margin-right:5px}
+
+  .panel{display:none;animation:fade .4s ease}
+  .panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Category picker */
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+  @media(max-width:640px){.cat-grid{grid-template-columns:1fr}}
+  .cat{position:relative;border:1.5px solid var(--ink);border-radius:16px;background:var(--card);padding:20px 18px;cursor:pointer;text-align:left;transition:all .18s ease;box-shadow:5px 5px 0 var(--shadow);overflow:hidden}
+  .cat:hover{transform:translateY(-3px)}
+  .cat.active{background:var(--ink);color:var(--paper)}
+  .cat .cnum{font-family:'Fraunces',serif;font-weight:900;font-size:34px;line-height:1}
+  .cat.c-time .cnum{color:var(--gold)} .cat.c-place .cnum{color:var(--teal)} .cat.c-phr .cnum{color:var(--plum)}
+  .cat.active .cnum{color:var(--gold-soft)}
+  .cat h3{font-family:'Fraunces',serif;font-weight:600;font-size:18px;margin-top:6px}
+  .cat .cunit{font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin-top:4px}
+  .cat.active .cunit{color:#9aa3b8}
+  .cat .cn{margin-top:8px;font-size:13px;color:var(--slate)}
+  .cat.active .cn{color:#cdd2df}
+
+  /* Concept-note study (개념 고르기 게임) */
+  .study-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .study-head .stitle{font-family:'Fraunces',serif;font-weight:600;font-size:20px}
+  .study-head .scount{margin-left:auto;font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--slate)}
+  .score-pill{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;background:var(--gold);color:var(--ink);padding:4px 12px;border-radius:999px}
+  .streak-pill{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;background:var(--coral);color:#fff;padding:4px 12px;border-radius:999px;display:none}
+  .streak-pill.show{display:inline-block}
+
+  .study-card{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;padding:26px 22px 22px;box-shadow:6px 6px 0 var(--shadow);position:relative;overflow:hidden}
+  .study-card .bigprep{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(48px,13vw,84px);line-height:1;text-align:center;letter-spacing:-.02em}
+  .study-card .prep-ko{text-align:center;color:var(--gold);font-size:16px;margin-top:2px}
+  .study-card .ask{text-align:center;color:var(--slate);font-size:14px;margin:14px 0 20px}
+  .study-card .ask b{color:var(--ink)}
+  .copts{display:grid;gap:11px}
+  .copt{font-family:'Gowun Dodum',sans-serif;font-size:16px;text-align:left;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:14px 16px;border-radius:11px;cursor:pointer;transition:all .15s ease;line-height:1.45}
+  .copt:hover:not(:disabled){background:var(--gold-soft);transform:translateX(3px)}
+  .copt:disabled{cursor:default}
+  .copt.correct{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .copt.wrong{background:var(--coral);color:#fff;border-color:var(--coral)}
+  .copt.dim{opacity:.4}
+
+  .reveal{margin-top:16px;padding:14px 16px;border-radius:11px;background:rgba(47,125,114,.1);border-left:4px solid var(--teal);font-size:14px;display:none}
+  .reveal.show{display:block;animation:fade .3s ease}
+  .reveal b{color:var(--teal)}
+  .reveal .exline{margin-top:6px;font-family:'Space Grotesk',sans-serif;color:var(--ink)}
+  .reveal .exline u{color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
+  .reveal .exline .kr{display:block;color:var(--slate);font-family:'Gowun Dodum';font-size:13px;margin-top:2px}
+
+  .study-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+  .progress{flex:1;height:9px;background:var(--paper-line);border-radius:999px;overflow:hidden}
+  .progress>i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
+  .next-btn{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;background:var(--ink);color:var(--paper);border:none;border-radius:999px;padding:11px 24px;cursor:pointer;transition:all .15s ease;white-space:nowrap}
+  .next-btn:hover{background:var(--gold);color:var(--ink)}
+  .next-btn:disabled{opacity:.35;cursor:default}
+
+  /* generic quiz card reuse */
+  .q-stem{font-size:18px;line-height:1.7;margin-bottom:6px}
+  .q-stem .blank{display:inline-block;min-width:60px;border-bottom:3px solid var(--coral);text-align:center;font-weight:700;color:var(--coral)}
+  .q-stem .target{color:var(--gold);font-weight:700;font-family:'Fraunces',serif}
+  .q-kr{font-size:13.5px;color:var(--slate);margin-bottom:16px}
+  .q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+  .q-meta .badge{background:var(--gold);color:var(--ink);padding:3px 10px;border-radius:999px;font-weight:700}
+
+  /* result */
+  .result{text-align:center;background:var(--ink);color:var(--paper);border-radius:18px;padding:40px 24px;display:none}
+  .result.show{display:block;animation:fade .4s ease}
+  .result .big{font-family:'Fraunces',serif;font-weight:900;font-size:62px;color:var(--gold-soft);line-height:1}
+  .result .lbl{font-size:14px;color:#cdd2df;margin:8px 0 20px;letter-spacing:.06em}
+  .result .msg{font-size:18px;margin-bottom:24px;font-family:'Gowun Dodum'}
+  .result .btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .retry{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;background:var(--gold);color:var(--ink);border:none;border-radius:999px;padding:12px 26px;cursor:pointer}
+  .retry:hover{background:var(--gold-soft)}
+  .ghost{background:transparent;color:var(--paper);border:1.5px solid var(--paper)}
+  .ghost:hover{background:rgba(255,255,255,.1)}
+
+  .hintbar{background:var(--ink);color:var(--paper);border-radius:14px;padding:16px 18px;margin-bottom:18px;font-size:14px;line-height:1.6}
+  .hintbar b{color:var(--gold-soft)}
+
+  /* 개념 이해 카드 */
+  .ucard{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:16px 18px 14px;margin-bottom:13px;box-shadow:5px 5px 0 var(--shadow);position:relative;overflow:hidden}
+  .ucard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px}
+  .ucard.t-time::before{background:var(--gold)} .ucard.t-place::before{background:var(--teal)} .ucard.t-phr::before{background:var(--plum)}
+  .ucard .prep-row{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap}
+  .ucard .prep{font-family:'Fraunces',serif;font-weight:900;font-size:26px;letter-spacing:-.01em}
+  .ucard .prep .ko{font-family:'Gowun Dodum';font-weight:400;font-size:14px;color:var(--gold);margin-left:3px}
+  .ucard .meaning{font-size:14px;color:var(--slate);background:rgba(199,154,58,.13);padding:3px 11px;border-radius:999px}
+  .ucard .ex{margin-top:12px;font-family:'Space Grotesk',sans-serif;font-size:15.5px;line-height:1.6}
+  .ucard .ex b{color:var(--coral);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  .ucard .ex .kr{display:block;font-family:'Gowun Dodum';font-size:13px;color:var(--slate);margin-top:4px}
+  .understand-cta{text-align:center;margin-top:24px}
+  .understand-cta button{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;background:var(--gold);color:var(--ink);border:none;border-radius:999px;padding:13px 30px;cursor:pointer}
+  .understand-cta button:hover{background:var(--gold-soft)}
+  #uCount{margin-left:auto;font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--slate)}
+
+  footer{text-align:center;color:var(--slate);font-size:12px;margin-top:46px;font-family:'Space Grotesk',sans-serif;letter-spacing:.08em}
+  footer b{color:var(--gold)}
+
+  /* Balloons / confetti layer */
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+  .balloon{position:absolute;font-size:32px;animation:rise 1.5s ease-in forwards}
+  @keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-120vh) scale(1.1);opacity:0}}
+  .pop{position:absolute;width:14px;height:14px;border-radius:50%;animation:burst .7s ease-out forwards}
+  @keyframes burst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+
+  :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media(max-width:520px){.study-card{padding:22px 16px}}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow">Eden · Grammar in Use Basic · Unit 101–113</div>
+    <h1 class="title">전치사 <em>마스터</em></h1>
+    <p class="sub">전치사를 보고 <b>개념(의미)</b>을 고르며 암기하고, 카테고리별로 나눠 차근차근 정복하세요.</p>
+    <div class="rule"></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="understand"><span class="em">📒</span>개념 이해</button>
+    <button class="tab" data-tab="concept"><span class="em">🎈</span>개념 익히기</button>
+    <button class="tab" data-tab="quizA"><span class="em">🎯</span>의미 퀴즈</button>
+    <button class="tab" data-tab="quizB"><span class="em">✍️</span>예문 빈칸</button>
+  </nav>
+
+  <!-- ===== 카테고리 선택 (모든 모드 공통) ===== -->
+  <div class="cat-grid" id="catGrid"></div>
+
+  <!-- ===== 개념 이해 (읽고 익히는 카드) ===== -->
+  <section class="panel show" id="understand">
+    <div class="hintbar" id="uHint"></div>
+    <div class="study-head">
+      <span class="stitle" id="uTitle">개념 이해</span>
+      <span class="scount" id="uCount"></span>
+    </div>
+    <div id="uStage"></div>
+    <div class="understand-cta" id="uCta"></div>
+  </section>
+
+  <!-- ===== 개념 익히기 게임 ===== -->
+  <section class="panel" id="concept">
+    <div class="hintbar" id="cHint"></div>
+    <div class="study-head">
+      <span class="stitle" id="cTitle">개념 고르기</span>
+      <span class="streak-pill" id="cStreak">🔥 연속 0</span>
+      <span class="score-pill">⭐ <span id="cScore">0</span></span>
+      <span class="scount"><b id="cPos">1</b> / <span id="cTotal">0</span></span>
+    </div>
+    <div id="cStage"></div>
+    <div class="result" id="cResult">
+      <div class="big" id="cBig">0</div>
+      <div class="lbl">정답 / <span id="cMax">0</span></div>
+      <div class="msg" id="cMsg"></div>
+      <div class="btnrow">
+        <button class="retry" onclick="GAME.reset('C')">다시 풀기 🔁</button>
+        <button class="retry ghost" onclick="GAME.nextCat('C')">다음 카테고리 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 의미 퀴즈 ===== -->
+  <section class="panel" id="quizA">
+    <div class="hintbar" id="aHint"></div>
+    <div class="study-head">
+      <span class="stitle">의미 퀴즈 — 여러 각도로 확인</span>
+      <span class="score-pill">⭐ <span id="aScore">0</span></span>
+      <span class="scount"><b id="aPos">1</b> / <span id="aTotal">0</span></span>
+    </div>
+    <div id="aStage"></div>
+    <div class="result" id="aResult">
+      <div class="big" id="aBig">0</div><div class="lbl">정답 / <span id="aMax">0</span></div>
+      <div class="msg" id="aMsg"></div>
+      <div class="btnrow">
+        <button class="retry" onclick="GAME.reset('A')">다시 풀기 🔁</button>
+        <button class="retry ghost" onclick="GAME.nextCat('A')">다음 카테고리 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 예문 빈칸 ===== -->
+  <section class="panel" id="quizB">
+    <div class="hintbar" id="bHint"></div>
+    <div class="study-head">
+      <span class="stitle">예문 빈칸 — 문맥으로 인출</span>
+      <span class="score-pill">⭐ <span id="bScore">0</span></span>
+      <span class="scount"><b id="bPos">1</b> / <span id="bTotal">0</span></span>
+    </div>
+    <div id="bStage"></div>
+    <div class="result" id="bResult">
+      <div class="big" id="bBig">0</div><div class="lbl">정답 / <span id="bMax">0</span></div>
+      <div class="msg" id="bMsg"></div>
+      <div class="btnrow">
+        <button class="retry" onclick="GAME.reset('B')">다시 풀기 🔁</button>
+        <button class="retry ghost" onclick="GAME.nextCat('B')">다음 카테고리 →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>EDEN MANAGED LEARNING CENTER · <b>전치사 인출 학습</b> · Grammar in Use Basic 101–113</footer>
+</div>
+
+<script>
+/* ===== 자료 100% 데이터 ===== */
+const DATA = [
+  {p:"at", ko:"~에", type:"time", mean:"콕 집은 정확한 시간(점)", en:["I start work ", " 8:00 in the morning."], kr:"저는 아침 8시에 일을 시작합니다."},
+  {p:"on", ko:"~에", type:"time", mean:"달력의 하루(요일·날짜)", en:["Bye! See you ", " Friday."], kr:"잘 가요! 금요일에 뵙겠습니다."},
+  {p:"in", ko:"~에", type:"time", mean:"달·연도·계절 등 넉넉한 시간", en:["I'm taking a trip ", " October."], kr:"저는 10월에 여행을 갑니다."},
+  {p:"from~to", ko:"~부터 ~까지", type:"time", mean:"시작과 끝(기간의 양끝)", en:["I work ", " Monday to Friday."], kr:"저는 월요일부터 금요일까지 일합니다."},
+  {p:"until", ko:"~까지", type:"time", mean:"그 시점까지 동작이 쭉 계속됨", en:["I read a book ", " 3:00 a.m."], kr:"저는 새벽 3시까지 책을 읽습니다."},
+  {p:"since", ko:"~이후로", type:"time", mean:"과거 한 시점부터 지금까지", en:["It has been raining ", " I arrived."], kr:"제가 도착한 이후로 계속 비가 내리고 있습니다."},
+  {p:"for", ko:"~동안", type:"time", mean:"숫자로 된 기간의 길이", en:["Joe has been in the hospital ", " three days."], kr:"조는 3일 동안 병원에 있었습니다."},
+  {p:"before", ko:"~전에", type:"time", mean:"어떤 일·시간보다 앞서", en:["I always wash my hands ", " I eat."], kr:"저는 식사하기 전에 항상 손을 씻습니다."},
+  {p:"during", ko:"~도중에", type:"time", mean:"어떤 행사·일이 진행되는 중", en:["I fell asleep ", " the movie."], kr:"저는 영화를 보다가 잠이 들었습니다."},
+
+  {p:"in", ko:"~안에", type:"place", mean:"입체적 공간·넓은 지역 안", en:["David is ", " the kitchen."], kr:"데이비드는 주방에 있습니다."},
+  {p:"at", ko:"~에서", type:"place", mean:"목적이 뚜렷한 특정 지점", en:["I met a lot of people ", " the party."], kr:"저는 파티에서 많은 사람들을 만났습니다."},
+  {p:"on", ko:"~위에", type:"place", mean:"표면에 찰싹 접촉", en:["There are some books ", " the shelf."], kr:"선반 위에 책 몇 권이 있습니다."},
+  {p:"to", ko:"~로", type:"place", mean:"목적지를 향한 이동의 방향", en:["We're going ", " New York on Sunday."], kr:"우리는 일요일에 뉴욕에 갈 것입니다."},
+  {p:"next to", ko:"~옆에", type:"place", mean:"바로 옆에 나란히", en:["Ashley is ", " Ben."], kr:"애슐리는 벤 옆에 있습니다."},
+  {p:"under", ko:"~아래에", type:"place", mean:"어떤 것의 아래에", en:["The cat is ", " the table."], kr:"고양이는 테이블 아래에 있습니다."},
+  {p:"over", ko:"~위를 넘어", type:"place", mean:"닿지 않고 위를 훌쩍 넘어서", en:["The plane flew ", " the mountains."], kr:"비행기는 산 위를 날았습니다."},
+  {p:"through", ko:"~을 통과해", type:"place", mean:"닫힌 공간을 뚫고 통과", en:["A bird flew into the room ", " a window."], kr:"새 한 마리가 창문을 통해 방으로 날아들었습니다."},
+
+  {p:"by", ko:"~을 타고", type:"phr", mean:"교통수단", en:["Do you like traveling ", " train?"], kr:"당신은 기차로 여행하는 것을 좋아합니까?"},
+  {p:"with", ko:"~을 가지고", type:"phr", mean:"도구·동반", en:["I cut the paper ", " a pair of scissors."], kr:"가위로 종이를 잘랐습니다."},
+  {p:"good at", ko:"~을 잘하는", type:"phr", mean:"능력 (be good at)", en:["I'm good ", " tennis."], kr:"저는 테니스를 잘합니다.", show:"at"},
+  {p:"listen to", ko:"~을 듣다", type:"phr", mean:"귀 기울여 듣다", en:["Listen ", " this music."], kr:"이 음악을 들어보세요.", show:"to"},
+  {p:"get in", ko:"~에 타다", type:"phr", mean:"(차 등에) 타다·들어가다", en:["Kate opened the door and got ", "."], kr:"케이트는 차 문을 열고 차에 탔습니다.", show:"in"},
+  {p:"put on", ko:"~을 입다", type:"phr", mean:"(옷·신발을) 착용하다", en:["It was cold so I put ", " my coat."], kr:"날씨가 추워서 저는 코트를 입었습니다.", show:"on"}
+];
+
+const TYPE_META = {
+  time:{label:"시간 전치사", num:"01", unit:"Unit 101–103", cls:"c-time",
+        hint:"⏱️ <b>언제</b>를 나타내는 전치사. 점(at) → 하루(on) → 넓은 시간(in) 순으로 시간이 넓어진다고 상상하세요."},
+  place:{label:"장소·방향 전치사", num:"02", unit:"Unit 104–108", cls:"c-place",
+        hint:"🗺️ <b>어디서·어느 쪽으로</b>를 그리는 전치사. 머릿속에 위치 그림을 그리며 외우면 쉽습니다."},
+  phr:{label:"짝꿍·구동사", num:"03", unit:"Unit 109–113", cls:"c-phr",
+        hint:"🤝 특정 단어와 <b>짝</b>을 이루는 전치사. 통째로 묶어 입에 붙이는 것이 핵심입니다."}
+};
+const TYPES=['time','place','phr'];
+const ALL_MEANS=[...new Set(DATA.map(d=>d.mean))];
+
+/* ===== util ===== */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sample(arr,n,ex){return shuffle(arr.filter(x=>x!==ex)).slice(0,n);}
+function disp(d){return d.show||d.p;}
+
+/* ===== balloon / pop fx ===== */
+const FX=document.getElementById('fx');
+const COLORS=['#c79a3a','#d8654f','#2f7d72','#6c4f8c','#e7cd8d'];
+function celebrate(x,y){
+  // balloons
+  const emojis=['🎈','🎈','🎉','✨','🎈'];
+  for(let i=0;i<6;i++){
+    const b=document.createElement('div');b.className='balloon';
+    b.textContent=emojis[i%emojis.length];
+    b.style.left=(x+(Math.random()*120-60))+'px';
+    b.style.top=(y+20)+'px';
+    b.style.animationDelay=(Math.random()*.2)+'s';
+    FX.appendChild(b);setTimeout(()=>b.remove(),1700);
+  }
+  // confetti burst
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');p.className='pop';
+    p.style.left=x+'px';p.style.top=y+'px';
+    p.style.background=COLORS[i%COLORS.length];
+    const ang=Math.random()*Math.PI*2,dist=60+Math.random()*90;
+    p.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+    p.style.setProperty('--dy',Math.sin(ang)*dist+'px');
+    FX.appendChild(p);setTimeout(()=>p.remove(),760);
+  }
+}
+
+/* ===== build question sets per category ===== */
+function buildConcept(items){           // 전치사 → 개념(의미) 고르기
+  return shuffle(items.map(d=>{
+    const distract=sample(ALL_MEANS,3,d.mean);
+    return {prep:disp(d), ko:d.ko, options:shuffle([d.mean,...distract]),
+      answer:d.mean, en:d.en, show:disp(d), kr:d.kr};
+  }));
+}
+function buildQuizA(items){             // 의미 퀴즈 다각도
+  const qs=[];
+  const localPreps=[...new Set(items.map(d=>disp(d)))];
+  const localMeans=[...new Set(items.map(d=>d.mean))];
+  items.forEach(d=>{
+    // 의미 → 전치사
+    qs.push({kind:"의미 → 전치사", stem:`「${d.mean}」 의미를 가진 전치사는?`, kr:`예: ${d.kr}`,
+      options:shuffle([disp(d),...sample(localPreps,3,disp(d))]), answer:disp(d),
+      why:`<b>${disp(d)}</b> = ${d.mean}. ${d.kr}`});
+    // 우리말 → 전치사
+    qs.push({kind:"우리말 뜻 → 전치사", stem:`우리말 「${d.ko}」 ( ${d.mean} ) 에 해당하는 전치사는?`, kr:"",
+      options:shuffle([disp(d),...sample(localPreps,3,disp(d))]), answer:disp(d),
+      why:`<b>${disp(d)}</b> → "${d.ko}", ${d.mean}.`});
+    // 전치사 → 용법
+    qs.push({kind:"전치사 → 용법", stem:`전치사 <span class="target">${disp(d)}</span> 의 핵심 용법은?`, kr:"",
+      options:shuffle([d.mean,...sample(localMeans,3,d.mean)]), answer:d.mean,
+      why:`<b>${disp(d)}</b>: ${d.mean}. (${d.kr})`});
+  });
+  return shuffle(qs);
+}
+function buildQuizB(items){             // 예문 빈칸
+  const localPreps=[...new Set(items.map(d=>disp(d)))];
+  return shuffle(items.map(d=>({
+    kind:"예문 빈칸", stem:`${d.en[0]}<span class="blank">?</span>${d.en[1]}`, kr:d.kr,
+    options:shuffle([disp(d),...sample(localPreps,3,disp(d))]), answer:disp(d),
+    why:`빈칸엔 <b>${disp(d)}</b> — ${d.mean}.`,
+    filled:`${d.en[0]}<span class="target">${disp(d)}</span>${d.en[1]}`
+  })));
+}
+
+/* ===== GAME engine ===== */
+const GAME={
+  cat:'time',
+  C:{data:[],i:0,score:0,streak:0,locked:false},
+  A:{data:[],i:0,score:0,locked:false},
+  B:{data:[],i:0,score:0,locked:false},
+
+  start(){ this.renderCats(); this.load(this.cat); this.renderHints(); },
+
+  renderCats(){
+    const g=document.getElementById('catGrid');g.innerHTML='';
+    TYPES.forEach(t=>{
+      const m=TYPE_META[t];const n=DATA.filter(d=>d.type===t).length;
+      const b=document.createElement('button');
+      b.className=`cat ${m.cls}${t===this.cat?' active':''}`;
+      b.innerHTML=`<div class="cnum">${m.num}</div><h3>${m.label}</h3>
+        <div class="cunit">${m.unit} · ${n}개</div>
+        <div class="cn">${t==='time'?'언제 일어났나':t==='place'?'어디서·어느 쪽으로':'어떤 단어와 짝을 이루나'}</div>`;
+      b.onclick=()=>{this.cat=t;this.renderCats();this.load(t);this.renderHints();window.scrollTo({top:0,behavior:'smooth'});};
+      g.appendChild(b);
+    });
+  },
+  renderHints(){
+    const h=TYPE_META[this.cat].hint;
+    ['uHint','cHint','aHint','bHint'].forEach(id=>document.getElementById(id).innerHTML=h);
+    document.getElementById('cTitle').textContent=TYPE_META[this.cat].label+' · 개념 고르기';
+    document.getElementById('uTitle').textContent=TYPE_META[this.cat].label+' · 개념 이해';
+  },
+
+  renderUnderstand(){
+    const items=DATA.filter(d=>d.type===this.cat);
+    document.getElementById('uCount').textContent=items.length+'개 전치사';
+    const stage=document.getElementById('uStage');stage.innerHTML='';
+    const cls=this.cat==='time'?'t-time':this.cat==='place'?'t-place':'t-phr';
+    items.forEach(d=>{
+      const card=document.createElement('div');card.className='ucard '+cls;
+      const ex=d.en[0]+'<b>'+(d.show||d.p)+'</b>'+d.en[1];
+      card.innerHTML=`<div class="prep-row">
+          <span class="prep">${d.p}<span class="ko"> ${d.ko}</span></span>
+          <span class="meaning">${d.mean}</span></div>
+        <p class="ex">${ex}<span class="kr">${d.kr}</span></p>`;
+      stage.appendChild(card);
+    });
+    const cta=document.getElementById('uCta');cta.innerHTML='';
+    const btn=document.createElement('button');btn.textContent='개념 익히기 게임 시작 🎈';
+    btn.onclick=()=>{document.querySelector('.tab[data-tab="concept"]').click();};
+    cta.appendChild(btn);
+  },
+
+  load(cat){
+    const items=DATA.filter(d=>d.type===cat);
+    this.C.data=buildConcept(items); this.A.data=buildQuizA(items); this.B.data=buildQuizB(items);
+    ['C','A','B'].forEach(k=>{this[k].i=0;this[k].score=0;this[k].locked=false;if(k==='C')this.C.streak=0;});
+    this.setTotals();
+    ['cResult','aResult','bResult'].forEach(id=>document.getElementById(id).classList.remove('show'));
+    ['cStage','aStage','bStage'].forEach(id=>document.getElementById(id).style.display='block');
+    document.getElementById('cStreak').classList.remove('show');
+    this.renderUnderstand(); this.renderC(); this.renderQuiz('A'); this.renderQuiz('B');
+  },
+  setTotals(){
+    document.getElementById('cTotal').textContent=this.C.data.length;
+    document.getElementById('cMax').textContent=this.C.data.length;
+    document.getElementById('aTotal').textContent=this.A.data.length;
+    document.getElementById('aMax').textContent=this.A.data.length;
+    document.getElementById('bTotal').textContent=this.B.data.length;
+    document.getElementById('bMax').textContent=this.B.data.length;
+  },
+
+  reset(key){
+    const items=DATA.filter(d=>d.type===this.cat);
+    if(key==='C')this.C.data=buildConcept(items);
+    if(key==='A')this.A.data=buildQuizA(items);
+    if(key==='B')this.B.data=buildQuizB(items);
+    this[key].i=0;this[key].score=0;this[key].locked=false;if(key==='C')this.C.streak=0;
+    document.getElementById(key.toLowerCase()+'Result').classList.remove('show');
+    document.getElementById(key.toLowerCase()+'Stage').style.display='block';
+    document.getElementById('cStreak').classList.remove('show');
+    key==='C'?this.renderC():this.renderQuiz(key);
+  },
+  nextCat(key){
+    const idx=TYPES.indexOf(this.cat);
+    this.cat=TYPES[(idx+1)%TYPES.length];
+    this.renderCats();this.load(this.cat);this.renderHints();
+    window.scrollTo({top:0,behavior:'smooth'});
+  },
+
+  /* --- 개념 고르기 --- */
+  renderC(){
+    const st=this.C,q=st.data[st.i];st.locked=false;
+    document.getElementById('cPos').textContent=st.i+1;
+    document.getElementById('cScore').textContent=st.score;
+    const stage=document.getElementById('cStage');
+    stage.innerHTML=`
+      <div class="study-card">
+        <div class="bigprep">${q.prep}</div>
+        <div class="prep-ko">${q.ko}</div>
+        <div class="ask">이 전치사의 <b>개념(의미)</b>은 무엇일까요?</div>
+        <div class="copts" id="cOpts"></div>
+        <div class="reveal" id="cRev"></div>
+        <div class="study-foot">
+          <div class="progress"><i id="cBar" style="width:${st.i/st.data.length*100}%"></i></div>
+          <button class="next-btn" id="cNext" disabled>다음 →</button>
+        </div>
+      </div>`;
+    const opts=document.getElementById('cOpts');
+    q.options.forEach(o=>{
+      const b=document.createElement('button');b.className='copt';b.textContent=o;
+      b.onclick=(e)=>this.answerC(b,o,q,e);opts.appendChild(b);
+    });
+    document.getElementById('cNext').onclick=()=>this.nextC();
+  },
+  answerC(btn,choice,q,e){
+    const st=this.C;if(st.locked)return;st.locked=true;
+    const ok=choice===q.answer;
+    if(ok){st.score++;st.streak++;btn.classList.add('correct');
+      const r=btn.getBoundingClientRect();celebrate(r.left+r.width/2,r.top);
+      const sp=document.getElementById('cStreak');
+      if(st.streak>=2){sp.classList.add('show');sp.textContent='🔥 연속 '+st.streak;}
+    }else{st.streak=0;btn.classList.add('wrong');document.getElementById('cStreak').classList.remove('show');}
+    document.querySelectorAll('#cOpts .copt').forEach(b=>{b.disabled=true;
+      if(b.textContent===q.answer)b.classList.add('correct');
+      else if(b!==btn)b.classList.add('dim');});
+    const rev=document.getElementById('cRev');
+    const exHtml=q.en[0]+'<u>'+q.show+'</u>'+q.en[1];
+    rev.innerHTML=(ok?'✅ 정답! ':'❌ 다시 기억해요. ')+`<b>${q.prep}</b> = ${q.answer}`+
+      `<div class="exline">${exHtml}<span class="kr">${q.kr}</span></div>`;
+    rev.classList.add('show');
+    document.getElementById('cScore').textContent=st.score;
+    document.getElementById('cNext').disabled=false;
+  },
+  nextC(){const st=this.C;
+    if(st.i<st.data.length-1){st.i++;this.renderC();window.scrollTo({top:0,behavior:'smooth'});}
+    else this.finish('C');
+  },
+
+  /* --- 일반 퀴즈 A/B --- */
+  renderQuiz(key){
+    const st=this[key],q=st.data[st.i],low=key.toLowerCase();st.locked=false;
+    document.getElementById(low+'Pos').textContent=st.i+1;
+    document.getElementById(low+'Score').textContent=st.score;
+    const stage=document.getElementById(low+'Stage');
+    stage.innerHTML=`
+      <div class="study-card">
+        <div class="q-meta"><span>${q.kind}</span><span class="badge">${st.i+1} / ${st.data.length}</span></div>
+        <div class="q-stem">${q.stem}</div>
+        ${q.kr?`<div class="q-kr">${q.kr}</div>`:""}
+        <div class="copts" id="${low}Opts"></div>
+        <div class="reveal" id="${low}Rev"></div>
+        <div class="study-foot">
+          <div class="progress"><i id="${low}Bar" style="width:${st.i/st.data.length*100}%"></i></div>
+          <button class="next-btn" id="${low}Next" disabled>다음 →</button>
+        </div>
+      </div>`;
+    const opts=document.getElementById(low+'Opts');
+    q.options.forEach(o=>{
+      const b=document.createElement('button');b.className='copt';b.textContent=o;
+      b.onclick=()=>this.answerQuiz(key,b,o,q);opts.appendChild(b);
+    });
+    document.getElementById(low+'Next').onclick=()=>this.nextQuiz(key);
+  },
+  answerQuiz(key,btn,choice,q){
+    const st=this[key];if(st.locked)return;st.locked=true;const low=key.toLowerCase();
+    const ok=choice===q.answer;
+    if(ok){st.score++;btn.classList.add('correct');
+      const r=btn.getBoundingClientRect();celebrate(r.left+r.width/2,r.top);}
+    else btn.classList.add('wrong');
+    document.querySelectorAll(`#${low}Opts .copt`).forEach(b=>{b.disabled=true;
+      if(b.textContent===q.answer)b.classList.add('correct');
+      else if(b!==btn)b.classList.add('dim');});
+    const rev=document.getElementById(low+'Rev');
+    let extra=(q.filled&&key==='B')?`<div class="exline">→ ${q.filled}<span class="kr">${q.kr}</span></div>`:"";
+    rev.innerHTML=(ok?'✅ 정답! ':'❌ 아쉬워요. ')+q.why+extra;
+    rev.classList.add('show');
+    document.getElementById(low+'Score').textContent=st.score;
+    document.getElementById(low+'Next').disabled=false;
+  },
+  nextQuiz(key){const st=this[key];
+    if(st.i<st.data.length-1){st.i++;this.renderQuiz(key);window.scrollTo({top:0,behavior:'smooth'});}
+    else this.finish(key);
+  },
+
+  finish(key){
+    const st=this[key],low=key.toLowerCase();
+    document.getElementById(low+'Stage').style.display='none';
+    document.getElementById(low+'Result').classList.add('show');
+    document.getElementById(low+'Big').textContent=st.score;
+    const pct=st.score/st.data.length;
+    let msg;
+    if(pct===1)msg="완벽해요! "+TYPE_META[this.cat].label+" 개념이 완전히 잡혔습니다. 🏆";
+    else if(pct>=.8)msg="훌륭합니다! 거의 다 왔어요. ✨";
+    else if(pct>=.6)msg="좋아요! 틀린 항목은 개념 익히기로 한 번 더 떠올려봐요. 🎨";
+    else msg="괜찮아요. 개념 익히기부터 다시 그림처럼 떠올린 뒤 도전해요! 💪";
+    document.getElementById(low+'Msg').textContent=msg;
+    if(key==='C'&&pct===1){ // 만점 풍선 잔치
+      for(let i=0;i<10;i++)setTimeout(()=>celebrate(Math.random()*window.innerWidth,window.innerHeight*.5),i*120);
+    }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+};
+
+/* ===== tabs ===== */
+document.getElementById('tabs').addEventListener('click',e=>{
+  const t=e.target.closest('.tab');if(!t)return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.tab).classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+GAME.start();
+</script>
+</body>
+</html>
